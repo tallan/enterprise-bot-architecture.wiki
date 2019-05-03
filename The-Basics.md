@@ -1,5 +1,3 @@
-# The Basics
-
 This is a quick introduction to some of the vocabulary associated to Microsoft Bot Framework v4 and the components required to make a successful chatbot.  The goal of this is to see the parts in play for a basic echo bot, and then the components required to publish it.
 
 A Bot Framework chatbot is simply a Web API with a single endpoint.  The endpoint is receives **Activities** from **Channels** that the bot can communicate with. 
@@ -43,7 +41,7 @@ public async Task OnTurnAsync(ITurnContext turnContext,
         await _accessors.ConversationState.SaveChangesAsync(turnContext);
 
         // Echo back to the user whatever they typed.
-        var responseMessage = $"Turn {state.TurnCount}: You sent 
+        var responseMessage = $"Turn {state.TurnCount}: You sent
             '{turnContext.Activity.Text}'\n";
             await turnContext.SendActivityAsync(responseMessage);
     }
