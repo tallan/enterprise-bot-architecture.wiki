@@ -41,9 +41,8 @@ public async Task OnTurnAsync(ITurnContext turnContext,
         await _accessors.ConversationState.SaveChangesAsync(turnContext);
 
         // Echo back to the user whatever they typed.
-        var responseMessage = $"Turn {state.TurnCount}: You sent
-            '{turnContext.Activity.Text}'\n";
-            await turnContext.SendActivityAsync(responseMessage);
+        var responseMessage = $"Turn {state.TurnCount}: You sent '{turnContext.Activity.Text}'\n";
+        await turnContext.SendActivityAsync(responseMessage);
     }
     else
     {
